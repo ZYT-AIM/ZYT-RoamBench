@@ -231,8 +231,29 @@ nav span {
   line-height:.86;
   letter-spacing:-.04em;
 }
+.hero-credit {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: clamp(16px, 1.5vw, 26px);
+  color: white;
+  font-size: clamp(19px, 1.6vw, 27px);
+  font-weight: 650;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  text-shadow: 0 1px 6px #07130f66;
+}
+.hero-credit::before {
+  content: "";
+  width: 1.6em;
+  height: 3px;
+  background: var(--leaf);
+}
+@media (max-width: 830px), (max-height: 680px) {
+  .hero-credit { font-size: 18px; margin-top: 14px; }
+}
 .hero .hero-sub {
-  margin:1.4em 0 0;
+  margin:.9em 0 0;
   max-width:26em;
   font-size:clamp(15px,1.15vw,19px);
   line-height:1.45;
@@ -1585,7 +1606,10 @@ video[hidden] { display: none; }
 }
 @media (max-height: 520px) and (min-width: 621px) {
   #top { height: auto; }
-  .hero { position: relative; min-height: 360px; height: 100svh; padding-bottom: 48px; }
+  .hero { position: relative; height: auto; min-height: max(360px, 100svh); padding-block: calc(var(--head) + 10px) 56px; }
+  .hero h1 .t-brand { font-size: 24px; }
+  .hero h1 .t-lead { font-size: 17px; }
+  .hero-credit { font-size: 17px; margin-top: 9px; }
   .hero-foot { height: 42px; }
   .hero-copy { margin: 0; opacity: 1; transform: none; }
   .hero h1 .t-key { font-size: clamp(40px, 10svh, 62px); }
@@ -1670,10 +1694,14 @@ video[hidden] { display: none; }
 }
 @media (min-width: 831px) and (min-height: 681px) and (max-aspect-ratio: 19/10) {
   /* Make room above the controls on wide screens without moving the footer. */
-  .hero-copy { margin-top: clamp(-84px, calc(40svh - 25vw - 18px), calc(4vh - 54px)); }
+  .hero-copy { margin-top: clamp(-129px, calc(40svh - 25vw - 63px), calc(4vh - 99px)); }
 }
 @media (min-height: 521px) and (min-width: 831px) and (min-aspect-ratio: 19/10) {
-  .hero h1 .t-key { font-size: clamp(64px, min(7.6vw, 28svh - 88px), 128px); }
+  .hero h1 .t-brand { font-size: clamp(26px, 5svh, 40px); }
+  .hero h1 .t-lead { font-size: clamp(19px, 3.4svh, 29px); }
+  .hero h1 .t-key { font-size: clamp(60px, min(7.6vw, 26svh - 88px), 128px); }
+  .hero-credit { font-size: clamp(18px, 3.1svh, 26px); margin-top: .7em; }
+  .hero .hero-sub { margin-top: .7em; }
 }
 @media (max-width: 830px), (max-height: 680px), (min-aspect-ratio: 19/10) {
   #watch-overview { position: relative; top: auto; margin-top: clamp(18px, 2.7vh, 24px); }
