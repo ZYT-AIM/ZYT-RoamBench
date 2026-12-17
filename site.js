@@ -151,7 +151,19 @@ function markLanguage() {
 }
 markLanguage();
 
-// The two edits share a timeline. Retain the seek target even through quick switches.
+// The V22 cuts use the narrator's native pace. Translate only the seek target.
+const filmCues = {
+  en: [0, 8.5, 17.5, 20.5, 134.75, 142.75, 151.25, 172.75],
+  zh: [0, 8.5, 18.625, 22.75, 137, 147, 156, 177.5]
+};
+function translatedTime(time, from, to) {
+  const a = filmCues[from], b = filmCues[to];
+  if (!a || !b || time <= 0) return time;
+  const i = a.findIndex(end => end >= time);
+  if (i < 0) return b[b.length - 1];
+  const progress = (time - a[i - 1]) / (a[i] - a[i - 1]);
+  return b[i - 1] + progress * (b[i] - b[i - 1]);
+}
 let filmPosition = 0;
 overviewPlayer.addEventListener('loadedmetadata', () => {
   if (filmPosition) overviewPlayer.currentTime = Math.min(filmPosition, overviewPlayer.duration);
@@ -165,6 +177,7 @@ for (const button of filmLanguages) {
       filmPosition = overviewPlayer.ended ? 0 : overviewPlayer.currentTime;
       overviewPlayer.defaultPlaybackRate = overviewPlayer.playbackRate;
     }
+    filmPosition = translatedTime(filmPosition, activeLanguage.lang, button.lang);
     activeLanguage = button;
     markLanguage();
     try { localStorage.setItem(filmPreference, button.lang); } catch {}
