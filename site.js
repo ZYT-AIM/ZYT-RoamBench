@@ -1,5 +1,6 @@
 'use strict';
 const byId = id => document.getElementById(id);
+const overviewModal = byId('overview-modal');
 const loops = [...document.querySelectorAll('.loop')];
 const visible = new Set();
 const pausedByUser = new Set();
@@ -20,7 +21,8 @@ function releaseOffscreen(video) {
   }, 280));
 }
 function syncVideo(video) {
-  if (!visible.has(video) || document.hidden || pausedByUser.has(video)) {
+  const behindFilm = video.id === 'hero-video' && overviewModal.open;
+  if (behindFilm || !visible.has(video) || document.hidden || pausedByUser.has(video)) {
     video.pause();
     releaseOffscreen(video);
     return;
@@ -116,6 +118,98 @@ pause.onclick=()=>{
   pause.textContent=stopped?'Play ▸':'Pause Ⅱ';
   pause.setAttribute('aria-label',stopped?'Play opening video':'Pause opening video');
 };
+
+// Download the full film only after the viewer opens it.
+const overviewButton = byId('watch-overview');
+// Match the film link to the longest visible line, including after a font swap.
+const subheading = document.querySelector('.hero-sub');
+const filmLine = document.createRange();
+filmLine.selectNodeContents(subheading);
+function alignFilmLink() {
+  const width = Math.max(...Array.from(filmLine.getClientRects(), line => line.width));
+  if (width > 0) overviewButton.style.width = width + 'px';
+}
+new ResizeObserver(alignFilmLink).observe(subheading);
+document.fonts.ready.then(alignFilmLink);
+
+const overviewPlayer = overviewModal.querySelector('video');
+const filmLanguages = [...overviewModal.querySelectorAll('.film-languages button')];
+const filmPreference = 'roambench.filmLanguage';
+let preferredLanguage = navigator.language.split('-')[0];
+try {
+  preferredLanguage = localStorage.getItem(filmPreference) || preferredLanguage;
+} catch {} // Private browsing may disable storage.
+let activeLanguage = filmLanguages.find(button => button.lang === preferredLanguage) || filmLanguages[0];
+function markLanguage() {
+  for (const button of filmLanguages) {
+    button.setAttribute('aria-pressed', String(button === activeLanguage));
+  }
+  if (activeLanguage) {
+    overviewPlayer.lang = activeLanguage.lang;
+    overviewPlayer.setAttribute('aria-label', 'RoamBench · ' + activeLanguage.textContent);
+  }
+}
+markLanguage();
+
+// The two edits share a timeline. Retain the seek target even through quick switches.
+let filmPosition = 0;
+overviewPlayer.addEventListener('loadedmetadata', () => {
+  if (filmPosition) overviewPlayer.currentTime = Math.min(filmPosition, overviewPlayer.duration);
+  filmPosition = 0;
+});
+for (const button of filmLanguages) {
+  button.addEventListener('click', () => {
+    if (button === activeLanguage) return;
+    const resume = !overviewPlayer.paused && !overviewPlayer.ended;
+    if (overviewPlayer.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      filmPosition = overviewPlayer.ended ? 0 : overviewPlayer.currentTime;
+      overviewPlayer.defaultPlaybackRate = overviewPlayer.playbackRate;
+    }
+    activeLanguage = button;
+    markLanguage();
+    try { localStorage.setItem(filmPreference, button.lang); } catch {}
+    overviewPlayer.preload = 'metadata';
+    overviewPlayer.src = button.dataset.source;
+    if (resume) playReplay(overviewPlayer);
+  });
+}
+const preview = overviewButton.querySelector('video');
+const canPreview = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let previewTimer;
+function stopPreview() {
+  clearTimeout(previewTimer);
+  if (!preview.hasAttribute('src')) return;
+  preview.pause();
+  preview.removeAttribute('src');
+  preview.load();
+}
+overviewButton.addEventListener('pointerenter', () => {
+  if (!canPreview.matches) return;
+  previewTimer = setTimeout(() => {
+    if (overviewModal.open || document.hidden || !overviewButton.matches(':hover')) return;
+    preview.src = preview.dataset.clip;
+    preview.play().catch(stopPreview);
+  }, 210);
+});
+overviewButton.addEventListener('pointerleave', stopPreview);
+canPreview.addEventListener('change', stopPreview);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+overviewButton.addEventListener('click', () => {
+  stopPreview();
+  overviewModal.showModal();
+  syncVideo(byId('hero-video'));
+  if (!overviewPlayer.hasAttribute('src')) {
+    overviewPlayer.src = activeLanguage?.dataset.source || overviewPlayer.dataset.source;
+  }
+  playReplay(overviewPlayer);
+});
+overviewModal.querySelector('.overview-top > button').addEventListener('click', () => overviewModal.close());
+overviewModal.addEventListener('click', e => { if (e.target === overviewModal) overviewModal.close(); });
+overviewModal.addEventListener('close', () => {
+  overviewPlayer.pause();
+  overviewButton.focus({preventScroll: true});
+  syncVideo(byId('hero-video'));
+});
 
 // Arrow keys move between tasks in a row and between models in a column.
 const profile = document.querySelector('.profiles');
