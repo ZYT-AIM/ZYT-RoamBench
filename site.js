@@ -121,17 +121,6 @@ pause.onclick=()=>{
 
 // Download the full film only after the viewer opens it.
 const overviewButton = byId('watch-overview');
-// Match the film link to the longest visible line, including after a font swap.
-const subheading = document.querySelector('.hero-sub');
-const filmLine = document.createRange();
-filmLine.selectNodeContents(subheading);
-function alignFilmLink() {
-  const width = Math.max(...Array.from(filmLine.getClientRects(), line => line.width));
-  if (width > 0) overviewButton.style.width = width + 'px';
-}
-new ResizeObserver(alignFilmLink).observe(subheading);
-document.fonts.ready.then(alignFilmLink);
-
 const overviewPlayer = overviewModal.querySelector('video');
 const filmLanguages = [...overviewModal.querySelectorAll('.film-languages button')];
 const filmPreference = 'roambench.filmLanguage';

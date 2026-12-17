@@ -252,13 +252,6 @@ nav span {
 @media (max-width: 830px), (max-height: 680px) {
   .hero-credit { font-size: 18px; margin-top: 14px; }
 }
-.hero .hero-sub {
-  margin:.9em 0 0;
-  max-width:26em;
-  font-size:clamp(15px,1.15vw,19px);
-  line-height:1.45;
-  color:#e6ece4;
-}
 .hero h1 .t-key em {
   display:block;
   font-style:normal;
@@ -1572,7 +1565,6 @@ video[hidden] { display: none; }
   .hero-copy { grid-row: 1; max-width: none; margin: 0; padding-inline: var(--page); opacity: 1; transform: none; }
   .hero h1 .t-key { font-size: clamp(48px, 10vw, 64px); }
   .hero h1 .t-key em { display: inline; }
-  .hero .hero-sub { margin-top: 12px; }
   .hero video { position: static; z-index: auto; object-fit: contain; width: 100%; height: auto; aspect-ratio: 16/9; }
   .hero .shade, .hero .sight { display: none; }
   .hero-foot { position: static; height: auto; margin-inline: var(--page); padding-top: 10px; }
@@ -1614,7 +1606,6 @@ video[hidden] { display: none; }
   .hero-copy { margin: 0; opacity: 1; transform: none; }
   .hero h1 .t-key { font-size: clamp(40px, 10svh, 62px); }
   .hero h1 .t-key em { display: inline; }
-  .hero .hero-sub { margin-top: 8px; }
 }
 @media (max-height: 520px) {
   #scene-modal { width: min(94vw, calc((96svh - 144px) * 16 / 9)); max-height: 96svh; overflow: auto; }
@@ -1628,8 +1619,7 @@ video[hidden] { display: none; }
   top: calc(100% + clamp(22px, 3.3vh, 38px));
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  width: min(100%, 25em);
-  max-width: 100%;
+  width: min(100%, clamp(350px, 29vw, 468px));
   align-items: center;
   padding: 0;
   background: transparent;
@@ -1701,7 +1691,6 @@ video[hidden] { display: none; }
   .hero h1 .t-lead { font-size: clamp(19px, 3.4svh, 29px); }
   .hero h1 .t-key { font-size: clamp(60px, min(7.6vw, 26svh - 88px), 128px); }
   .hero-credit { font-size: clamp(18px, 3.1svh, 26px); margin-top: .7em; }
-  .hero .hero-sub { margin-top: .7em; }
 }
 @media (max-width: 830px), (max-height: 680px), (min-aspect-ratio: 19/10) {
   #watch-overview { position: relative; top: auto; margin-top: clamp(18px, 2.7vh, 24px); }
@@ -1723,7 +1712,6 @@ video[hidden] { display: none; }
   .film-still { max-height: clamp(50px, calc(70svh - 202px), 108px); }
   .film-text { gap: 2px; }
   .film-text strong { font-size: 16px; }
-  .hero .hero-sub { font-size: 14px; line-height: 1.25; }
   .hero h1 .t-key { font-size: clamp(34px, 9vh, 45px); }
 }
 html:has(#overview-modal[open]) { overflow: hidden; }
