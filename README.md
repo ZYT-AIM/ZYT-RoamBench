@@ -1,10 +1,7 @@
 <h1 align="center">RoamBench: What’s Next for VLMs<br>in General Mobility Beyond Arrival?</h1>
 
 <p align="center">
-  <img src="media/zyt-mark.svg" width="23" height="14" alt="">&nbsp; <strong>ZYT AI Team</strong><br>
-  Jinghang Li<sup>&#42;</sup>, Yang Liu<sup>&#42;</sup>, Ziqi Gao<sup>&#42;</sup>, Zihan Huang<sup>&#42;</sup>, Dunbo Ning<sup>&#42;</sup>,<br>
-  Jintao Zhao, Xiangjun Deng, Gang Wang, Chuangrong Chen, Weijie Fu, Peiliang Li, Xiaozhi Chen<br>
-  <sub><sup>&#42;</sup> These authors contributed equally.</sub>
+  <img src="media/zyt-mark.svg" width="23" height="14" alt="">&nbsp; <strong>ZYT AI Team</strong>
 </p>
 
 <p align="center">
