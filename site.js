@@ -123,12 +123,7 @@ pause.onclick=()=>{
 const overviewButton = byId('watch-overview');
 const overviewPlayer = overviewModal.querySelector('video');
 const filmLanguages = [...overviewModal.querySelectorAll('.film-languages button')];
-const filmPreference = 'roambench.filmLanguage';
-let preferredLanguage = navigator.language.split('-')[0];
-try {
-  preferredLanguage = localStorage.getItem(filmPreference) || preferredLanguage;
-} catch {} // Private browsing may disable storage.
-let activeLanguage = filmLanguages.find(button => button.lang === preferredLanguage) || filmLanguages[0];
+let activeLanguage = filmLanguages.find(button => button.getAttribute('aria-pressed') === 'true') || filmLanguages[0];
 function markLanguage() {
   for (const button of filmLanguages) {
     button.setAttribute('aria-pressed', String(button === activeLanguage));
@@ -169,7 +164,6 @@ for (const button of filmLanguages) {
     filmPosition = translatedTime(filmPosition, activeLanguage.lang, button.lang);
     activeLanguage = button;
     markLanguage();
-    try { localStorage.setItem(filmPreference, button.lang); } catch {}
     overviewPlayer.preload = 'metadata';
     overviewPlayer.src = button.dataset.source;
     if (resume) playReplay(overviewPlayer);
