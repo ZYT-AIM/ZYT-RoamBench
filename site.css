@@ -1382,8 +1382,13 @@ video[hidden] { display: none; }
 .scene-key .outdoor { background: linear-gradient(#83b9df, #d5eaf2); border-color: #82abc4; }
 .scene-key .indoor { background: white; }
 #cite .bibtex { max-width: 90ch; margin-inline: auto; }
-#cite .bibtex-head { gap: 1rem; margin-bottom: .75rem; }
+#cite .bibtex-head { flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem; }
 #cite .bibtex-head h2 { margin: 0; }
+#cite .paper-link { font-size: 1.15rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+#cite .paper-authors { margin-top: .65rem; line-height: 1.65; }
+#cite .paper-authors span { white-space: nowrap; }
+#cite sup { line-height: 0; }
+#cite .paper-note { margin: .3rem 0 1rem; color: var(--muted); font-size: .9rem; }
 #cite pre { background: #fff; border-radius: 8px; padding: 1rem 1.25rem; }
 
 #beyond { padding: 0; border: 0; }
