@@ -72,6 +72,7 @@ If you use RoamBench in your research, please cite the [technical report](https:
   title = {{RoamBench}: What's Next for {VLMs} in General Mobility Beyond Arrival?},
   author = {Jinghang Li and Yang Liu and Ziqi Gao and Zihan Huang and
     Dunbo Ning and Jintao Zhao and Xiangjun Deng and Gang Wang and
+    Xuejiao Xu and Jiajin Su and Haiwei Kuang and Rong Tang and Haoqin Ji and
     Chuangrong Chen and Weijie Fu and Peiliang Li and Xiaozhi Chen},
   year = {2026},
   eprint = {2612.36406},
